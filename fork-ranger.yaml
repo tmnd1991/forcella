@@ -1,0 +1,28 @@
+version: 1
+defaults:
+  forkBranch: main
+  upstreamBranch: main
+
+watches:
+  - id: bifrost-cli
+    fork: agile-lab-dev/bifrost-cli
+    upstream: maximhq/bifrost
+    upstreamBranch: dev
+    # the fork is a split of upstream's cli/ directory: SHAs differ, so there is
+    # no common ancestor and both baselines are needed
+    upstreamPath: cli
+    baseline:
+      forkSideFrom: e95fdc5          # "Merge branch 'main' into dev", as split
+      upstreamSideFrom: 88772da2a    # the same commit upstream
+    overrides:
+      # upstream bumped cli/go.mod to Go 1.27.5; the fork already did, in a larger commit
+      - commit: 88b2f98c9
+        action: ported
+        reason: go 1.27.5 already set by fork commit af041c14c
+      - commit: 8ae524097
+        action: ported
+        reason: go 1.27.5 already set by fork commit af041c14c
+
+  - id: atlcli
+    fork: agile-lab-dev/atlcli
+    upstream: BjoernSchotte/atlcli

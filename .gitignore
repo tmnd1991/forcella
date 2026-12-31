@@ -1,0 +1,12 @@
+bin/
+site/
+data/
+.cache/
+nimbledeps/
+nimble.paths
+nimble.lock
+config.nims
+.claude/
+.mcp.json
+/fork_ranger
+nimble.develop

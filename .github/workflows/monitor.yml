@@ -1,0 +1,68 @@
+name: monitor
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # commits the snapshots on the data branch
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check out the data branch into data/
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin data || status=$?
+          if [ "$status" = 0 ]; then
+            git fetch --depth=1 origin data
+            git worktree add -B data data FETCH_HEAD
+          elif [ "$status" = 2 ]; then # the branch does not exist yet
+            git worktree add --orphan -b data data
+          else
+            exit "$status"
+          fi
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: '2.4.4'
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache@v6
+        with:
+          path: .cache/repos
+          key: clones-${{ github.run_id }}
+          restore-keys: clones-
+      - run: nimble build -y
+      - run: ./fork_ranger run
+      - run: nimble buildguide -y
+      - name: Commit the snapshots
+        run: |
+          git -C data config user.name 'github-actions[bot]'
+          git -C data config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C data add -A
+          git -C data diff --cached --quiet || git -C data commit -m "data: daily snapshot"
+          git -C data push origin data
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
