@@ -20,7 +20,7 @@ jobs:
       - run: nimble install -y --depsOnly
       - run: nimble test -y
       - run: nimble build -y
-      - run: ./fork_ranger check
+      - run: ./forcella check
       # nimib needs libpcre, which the runner image lacks
       - run: sudo apt-get update && sudo apt-get install -y libpcre3
       - run: nimble buildguide -y

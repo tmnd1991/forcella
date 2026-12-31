@@ -1,5 +1,5 @@
 import std/[strutils, unittest]
-import fork_ranger/[domain, config]
+import forcella/[domain, config]
 
 proc load(watch: string): Config =
   validate(parseConfig("version: 1\nwatches:\n" & watch))
@@ -30,6 +30,15 @@ suite "configuration":
   test "an override must explain itself":
     check "needs a reason" in rejection(Minimal &
       "    overrides:\n      - {commit: abcdef1, action: ignore, reason: ''}\n")
+
+  test "an override must say what it does":
+    for action in ["", "action: noAction, "]:
+      check "override abcdef1 needs an action" in rejection(Minimal &
+        "    overrides:\n      - {commit: abcdef1, " & action & "reason: noise}\n")
+
+  test "a misspelled action suggests only the real ones":
+    check "Expected one of: ignore, ported" in rejection(Minimal &
+      "    overrides:\n      - {commit: abcdef1, action: skip, reason: noise}\n")
 
   test "two watches cannot share an id":
     check "duplicate id" in rejection(Minimal & Minimal)

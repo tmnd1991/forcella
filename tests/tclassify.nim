@@ -1,5 +1,5 @@
 import std/[sets, unittest]
-import fork_ranger/[domain, classify, invariants]
+import forcella/[domain, classify, invariants]
 
 func candidate(sha: string, reachable = false, isMerge = false, patchId = sha): Candidate =
   Candidate(commit: Commit(sha: sha), reachable: reachable, isMerge: isMerge, patchId: patchId)

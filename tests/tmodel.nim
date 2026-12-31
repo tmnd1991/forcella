@@ -1,5 +1,5 @@
 import std/[os, sequtils, strutils, unittest]
-import fork_ranger/[domain, model, graph, views]
+import forcella/[domain, model, graph, views]
 
 suite "the model":
   test "the pipeline order is derived from what each step needs":
@@ -20,5 +20,5 @@ suite "the model":
       check $rule.fact in decisionGraph()
 
   test "the committed model reference is up to date":
-    checkpoint "regenerate it with: ./fork_ranger docs"
+    checkpoint "regenerate it with: ./forcella docs"
     check readFile(currentSourcePath().parentDir.parentDir / "docs" / "MODEL.md") == docsText()

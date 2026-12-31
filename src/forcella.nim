@@ -1,10 +1,10 @@
-## fork-ranger: watches forks. It observes, tells and prepares the work; it never touches them.
+## Forcella: watches forks. It observes, tells and prepares the work; it never touches them.
 
 import std/[json, os, parseopt, strutils, times]
-import fork_ranger/[domain, model, config, pipeline, graph, views]
+import forcella/[domain, model, config, pipeline, graph, views]
 
 const Usage = """
-usage: fork-ranger <command> [options]
+usage: forcella <command> [options]
 
   run     compare every watched repository, write data/ and the site
   plan    say what run would do
@@ -14,14 +14,14 @@ usage: fork-ranger <command> [options]
   trace   what happened in the last run
 
 options:
-  --config=fork-ranger.yaml  --data=data  --site=site  --cache=.cache/repos
-  --out=docs/MODEL.md        --now=2026-12-31T06:00:00Z
+  --config=forcella.yaml  --data=data  --site=site  --cache=.cache/repos
+  --out=docs/MODEL.md     --now=2026-12-31T06:00:00Z
 """
 
 proc main(): int =
   var command = ""
   var docsOut = "docs/MODEL.md"
-  var o = Options(configPath: "fork-ranger.yaml", dataDir: "data", siteDir: "site",
+  var o = Options(configPath: "forcella.yaml", dataDir: "data", siteDir: "site",
                   cacheDir: ".cache/repos", now: now().utc.format("yyyy-MM-dd'T'HH:mm:ss'Z'"))
   for kind, key, val in getopt():
     case kind
@@ -61,7 +61,7 @@ proc main(): int =
     echo "model ok: ", Steps.len, " steps, ", Rules.len, " rules"
     echo "config ok: ", loaded().watches.len, " watch(es)"
   of "graph":
-    for (title, mermaid) in diagrams(): echo "%% ", title, "\n", mermaid
+    for v in diagrams(): echo "%% ", v.title, "\n", v.mermaid
   of "docs":
     createDir(docsOut.parentDir)
     writeFile(docsOut, docsText())
@@ -75,6 +75,6 @@ when isMainModule:
   except ConfigError as e:
     stderr.writeLine "configuration error:\n" & e.msg
     quit 2
-  except IOError as e:
-    stderr.writeLine e.msg
+  except IOError, OSError:
+    stderr.writeLine getCurrentExceptionMsg()
     quit 2

@@ -18,7 +18,7 @@ type
     Missing
 
   OverrideAction* = enum
-    ignore, ported
+    noAction, ignore, ported ## `noAction`: left out of the YAML, refused by `problems`
 
   Override* = object
     commit*: string

@@ -1,6 +1,10 @@
-# fork-ranger 🌲
+<div align="center">
+<img src="docs/logo.svg" width="128" alt="">
+<h1>Forcella</h1>
+<p>What your forks miss, and what you have not contributed back.</p>
+</div>
 
-*What your forks miss, and what you have not contributed back.*
+A *forcella* is a narrow pass in the Dolomites. The word also means a fork.
 
 GitHub Actions runs it daily (or on demand). For each watched fork it compares both
 directions with `git`, saves a JSON snapshot on the `data` branch and publishes a dashboard
@@ -9,7 +13,7 @@ contribution. It observes only: it never pushes to a watched repository.
 
 ## Watch a fork
 
-Edit [`fork-ranger.yaml`](fork-ranger.yaml). Unknown keys are errors.
+Edit [`forcella.yaml`](forcella.yaml). Unknown keys are errors.
 
 | Key | Meaning |
 | --- | --- |
@@ -27,12 +31,12 @@ Needs Nim ≥ 2.2.4 and git ≥ 2.42.
 ```sh
 nimble install -y --depsOnly
 nimble build
-./fork_ranger run      # writes data/ and site/
-./fork_ranger plan     # what run would do
-./fork_ranger check    # validates model and configuration
-./fork_ranger graph    # Mermaid diagrams of the model
-./fork_ranger docs     # regenerates docs/MODEL.md
-./fork_ranger trace    # what happened in the last run
+./forcella run      # writes data/ and site/
+./forcella plan     # what run would do
+./forcella check    # validates model and configuration
+./forcella graph    # Mermaid diagrams of the model
+./forcella docs     # regenerates docs/MODEL.md
+./forcella trace    # what happened in the last run
 nimble test
 nimble buildguide           # the executable guide, in site/guide/
 ```

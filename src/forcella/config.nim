@@ -13,7 +13,8 @@ const
 proc parseConfig*(yaml: string): Config =
   var issue = ""
   result = yaml.fromYaml(Config, issue, strict = true)
-  if issue.len > 0: raise newException(ConfigError, issue)
+  if issue.len > 0: # yammy lists every enum value, the sentinel too
+    raise newException(ConfigError, issue.replace("one of: noAction, ", "one of: "))
 
 func applyDefaults(c: Config): Config =
   result = c
@@ -65,6 +66,8 @@ func problems*(c: Config): seq[string] =
         result.add at & "baseline '" & sha & "' is not a commit SHA"
     for o in w.overrides:
       if not isSha(o.commit): result.add at & "override '" & o.commit & "' is not a commit SHA"
+      if o.action == noAction:
+        result.add at & "override " & o.commit & " needs an action: ignore or ported"
       if o.reason.strip.len == 0: result.add at & "override " & o.commit & " needs a reason"
 
 proc validate*(c: Config): Config =

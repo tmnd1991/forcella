@@ -25,7 +25,7 @@ proc command(dir: string, args: openArray[string]): string =
 
 proc sh(cmd: string, workDir: string): string =
   ## Runs a shell pipeline, stdout and stderr in files so no pipe can fill up.
-  let tmp = createTempDir("fork-ranger", "")
+  let tmp = createTempDir("forcella", "")
   defer: removeDir(tmp)
   let out0 = tmp / "out"
   let err = tmp / "err"
@@ -94,10 +94,10 @@ proc listCommits*(r: Repo, src, dst, fromSha, path: string): seq[tuple[c: Listed
   ## each with whether `dst` can already reach it.
   let range = @["--topo-order", "--reverse", "--full-history", src, "^" & fromSha]
   let onlySrc = r.run(@["rev-list"] & range & @["^" & dst] & under(path)).splitLines.toHashSet
-  let raw = r.run(@["log", "-z", "--format=%H%x1f%P%x1f%an%x1f%aI%x1f%s"] & range & under(path))
-  for record in raw.split('\0'):
-    if record.len == 0: continue
-    let f = record.split('\x1f', maxsplit = 4)
+  let raw = r.run(@["log", "-z", "--format=%H%x00%P%x00%an%x00%aI%x00%s"] & range & under(path))
+  let fields = raw.split('\0') # git allows any other byte in a name or a subject
+  for i in countup(0, fields.len - 5, 5):
+    let f = fields[i ..< i + 5]
     let listed = Listed(
       commit: Commit(sha: f[0], author: f[2], date: f[3], subject: f[4]),
       parents: f[1].splitWhitespace.len)
@@ -112,11 +112,11 @@ proc patchIds*(r: Repo, tip, fromSha, path: string): seq[tuple[sha, patchId: str
   args.add @[tip, "^" & fromSha]
   args.add under(path)
   # `git log` writes to a file first so that its failure is not hidden by the pipe
-  let tmp = createTempDir("fork-ranger", "")
+  let tmp = createTempDir("forcella", "")
   defer: removeDir(tmp)
   let patches = quoteShell(tmp / "patches")
   let output = sh(command(r.dir, args) & " >" & patches & " && " &
-                  command(r.dir, ["patch-id", "--stable"]) & " <" & patches, r.dir)
+                  command(r.dir, ["patch-id", "--verbatim"]) & " <" & patches, r.dir)
   for line in output.splitLines:
     let f = line.splitWhitespace
     if f.len == 2: result.add (sha: f[1], patchId: f[0])

@@ -1,5 +1,5 @@
 import std/[sequtils, strutils, unittest]
-import fork_ranger/[domain, model, prompt, invariants]
+import forcella/[domain, model, prompt, invariants]
 
 proc snapshotMissing(subjects: varargs[string]): Snapshot =
   result = Snapshot(
@@ -42,6 +42,15 @@ suite "prompts for the agent":
     snapshot.watch.forkBranch = "sync/202612310000"
     let prompt = buildPrompt(snapshot, missingFromFork)
     check promptCitesOnlyItsDiff(prompt, snapshot, missingFromFork) == newSeq[string]()
+
+  test "names from the configuration never cut a SHA into unknown fragments":
+    var snapshot = snapshotMissing("fix")
+    snapshot.upstreamTip = "0123456789abcdef".repeat(3)[0 ..< 40]
+    for (branch, path) in [("a", "de"), ("main", "0123456789ab")]:
+      snapshot.watch.forkBranch = branch
+      snapshot.watch.upstreamPath = path
+      let prompt = buildPrompt(snapshot, missingFromFork)
+      check promptCitesOnlyItsDiff(prompt, snapshot, missingFromFork) == newSeq[string]()
 
   test "a split fork is ported from its own directory only, not from siblings":
     var snapshot = snapshotMissing("fix")

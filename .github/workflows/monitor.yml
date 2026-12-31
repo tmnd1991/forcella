@@ -41,7 +41,7 @@ jobs:
           key: clones-${{ github.run_id }}
           restore-keys: clones-
       - run: nimble build -y
-      - run: ./fork_ranger run
+      - run: ./forcella run
       # nimib needs libpcre, which the runner image lacks
       - run: sudo apt-get update && sudo apt-get install -y libpcre3
       - run: nimble buildguide -y

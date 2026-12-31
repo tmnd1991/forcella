@@ -6,7 +6,7 @@ description   = "Fork monitor: what your forks miss, and what you have not contr
 license       = "MIT"
 
 srcDir        = "src"
-bin           = @["fork_ranger"]
+bin           = @["forcella"]
 
 # Dependencies
 

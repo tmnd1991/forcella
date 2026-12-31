@@ -37,21 +37,23 @@ func promptCitesOnlyItsDiff*(prompt: string, s: Snapshot, d: Direction): seq[str
   for c in s.diffs[d].commits: known.add c.commit.sha
   # inside the data block the text is third-party data, not a citation
   var inData = false
-  # names from the configuration may look like SHAs without being citations
-  var cited = prompt
+  const Separators = {' ', '/', ',', '.', ':', '`', '(', ')', '\t'}
+  # names from the configuration may look like SHAs without being citations.
+  # Whole words are skipped: cutting names out of the prompt could cut a SHA
+  var names: HashSet[string]
   let w = s.watch
   for name in [cloneUrl(w.fork), cloneUrl(w.upstream), w.fork, w.upstream,
                w.forkBranch, w.upstreamBranch, w.upstreamPath]:
-    if name.len > 0: cited = cited.replace(name, " ")
-  for line in cited.splitLines:
+    for word in name.split(Separators): names.incl word
+  for line in prompt.splitLines:
     if line == "<commit-data>": inData = true
     elif line == "</commit-data>": inData = false
     var text = line
     if inData:
       let parts = line.splitWhitespace
       text = if parts.len > 0: parts[0] else: ""
-    for word in text.split({' ', '/', ',', '.', ':', '`', '(', ')', '\t'}):
-      if word.len >= 12 and word.len <= 40 and word.allCharsInSet({'0'..'9', 'a'..'f'}):
+    for word in text.split(Separators):
+      if word notin names and word.len >= 12 and word.len <= 40 and word.allCharsInSet({'0'..'9', 'a'..'f'}):
         var found = false
         for sha in known:
           if sha.startsWith(word): found = true

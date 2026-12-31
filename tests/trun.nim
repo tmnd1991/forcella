@@ -1,5 +1,5 @@
 import std/[os, sequtils, strutils, unittest]
-import fork_ranger/[domain, pipeline]
+import forcella/[domain, pipeline]
 import repos
 
 proc yaml(upstream, fork: string, extra = ""): string =
@@ -31,6 +31,36 @@ suite "a run over real repositories":
     check r.snapshots[0].subjects(missingFromFork) == @["change news.txt"]
     check r.snapshots[0].subjects(missingFromFork, Equivalent) == @["change fix.txt"]
     check r.snapshots[0].subjects(missingFromUpstream) == @["change feature.txt"]
+
+  test "a patch differing only in indentation is not equivalent":
+    discard fork.commit("code.py", "  run()\n")
+    discard upstream.commit("code.py", "    run()\n")
+
+    let r = runWith(box, yaml(upstream, fork))
+
+    check r.snapshots[0].subjects(missingFromFork) == @["change code.py"]
+
+  test "a cherry-pick landing at other line numbers is still equivalent":
+    let lines = toSeq(1 .. 20).mapIt($it).join("\n") & "\n"
+    discard upstream.commit("list.txt", lines)
+    discard fork.git("pull", "-q")
+    discard fork.commit("list.txt", "new\nnew\n" & lines)
+    let fix = upstream.commit("list.txt", lines.replace("15\n", "fifteen\n"))
+    discard fork.git("fetch", "-q", "origin")
+    discard fork.git("cherry-pick", fix)
+
+    let r = runWith(box, yaml(upstream, fork))
+
+    check r.snapshots[0].subjects(missingFromFork) == newSeq[string]()
+
+  test "a control character in an author name does not shift the fields":
+    discard upstream.git("commit", "-q", "--allow-empty", "-m", "odd",
+                         "--author=a\x1fb <a@example.com>")
+
+    let commit = runWith(box, yaml(upstream, fork)).snapshots[0].diffs[missingFromFork].commits[0].commit
+
+    check commit.author == "a\x1fb"
+    check commit.subject == "odd"
 
   test "a commit upstream already copied stays equivalent after the fork merges upstream":
     discard fork.commit("feature.txt", "mine\n")

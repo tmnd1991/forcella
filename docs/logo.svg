@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Forcella">
+  <g stroke-width="4" stroke-linejoin="round">
+    <path fill="#3f7f93" stroke="#3f7f93" d="M30 16 50 76V114H4ZM98 16 78 76V114H124Z"/>
+    <path fill="#f3a58f" stroke="#f3a58f" d="M30 16 41 49 34 43 27 51 20.7 51ZM98 16 87 49 94 43 101 51 107.3 51Z"/>
+  </g>
+  <path fill="none" stroke="#e8663c" stroke-width="8" stroke-linejoin="round" d="M51 36 64 74 77 36M64 74V106"/>
+  <g fill="#e8663c"><circle cx="51" cy="35" r="8"/><circle cx="77" cy="35" r="8"/><circle cx="64" cy="107" r="9"/></g>
+</svg>

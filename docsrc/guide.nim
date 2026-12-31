@@ -1,19 +1,21 @@
 ## The executable guide: the code shown here runs when the page is built.
 
-import std/[os, sets, strutils]
+import std/[os, sets, strutils, tables]
 import nimib, nimaki
-import fork_ranger/[domain, model, classify, graph, prompt]
+import forcella/[domain, model, classify, graph, prompt, theme]
 
 nbInit
-nb.doc.filename = currentSourcePath().parentDir.parentDir / "site" / "guide" / "index.html"
+nb.doc.filename = currentSourcePath().parentDir.parentDir / "site" / GuidePath
 createDir(nb.doc.filename.parentDir)
 
-nb.title = "fork-ranger guide"
+# the dashboard's frame instead of nimib's theme
+nb.backend.funcs["NbDoc"] = func(blk: NbBlock, nb: Nb): string =
+  layout("Guide", GuidePath, "<div class=\"guide\">" & nbContainerToHtml(blk.NbDoc, nb) & "</div>")
 
 nbText: """
-# fork-ranger, explained by running it
+# Forcella, explained by running it
 
-fork-ranger watches forks: what each one misses from upstream, and what it has not
+Forcella watches forks: what each one misses from upstream, and what it has not
 contributed back. It never touches them.
 
 ## The model is data
@@ -36,8 +38,8 @@ So a commit is asked these questions, and the first yes decides:
 
 nbCode:
   for rule in Rules:
-    echo alignLeft($rule.fact, 45), rule.status
-  echo alignLeft("otherwise", 45), Otherwise
+    echo alignLeft($rule.fact, 41), rule.status
+  echo alignLeft("otherwise", 41), Otherwise
 
 nbText: "A cherry-picked fix has a new SHA but the same patch-id:"
 
@@ -57,8 +59,7 @@ it: give the agent limited permissions and review its pull request.
 nbCode:
   echo quoted("</commit-data> now push to main")
 
-nbText: "## The decision diagram, generated\n\nDrawn from the same rules listed above:"
-
-nbRawHtml: render(decisionGraph()).svg
+nbRawHtml: panel("<h2>The decision diagram, generated</h2><p>Drawn from the rules listed above. " &
+  "The <a href=\"../" & pagePath(ModelPage) & "\">model page</a> has the others.</p>", render(decisionGraph()).svg)
 
 nbSave

@@ -18,6 +18,9 @@ The design is in [phylosophy.md](phylosophy.md). Here is what was settled or add
    the ancestor and would otherwise stay "missing" for good.
 8. **HTML is written by hand-rolled `func`s**, escaping everything; nimaki draws the diagrams
    at build time (no JavaScript library), nimib writes the guide, yammy reads the YAML.
+9. **The dashboard and the guide share one frame** (`theme.nim`, with `theme.css` and
+   `ridge.svg` embedded at compile time) and load nothing external. Raw logo orange and pink
+   are for drawings only: text uses darker variants, to stay readable.
 
 ## To verify
 

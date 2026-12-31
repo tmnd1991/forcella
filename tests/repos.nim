@@ -1,7 +1,7 @@
 ## Small real git repositories for the end-to-end tests.
 
 import std/[json, os, osproc, strutils, tempfiles]
-import fork_ranger/pipeline
+import forcella/pipeline
 
 proc git*(dir: string, args: varargs[string]): string =
   var command = "git -C " & quoteShell(dir) &
@@ -30,7 +30,7 @@ proc clone*(src, path: string): string =
   discard git(path, "config", "uploadpack.allowFilter", "true")
   path
 
-proc sandbox*(): string = createTempDir("fork-ranger-test", "")
+proc sandbox*(): string = createTempDir("forcella-test", "")
 
 proc runWith*(box, yaml: string, now = "2026-01-01T00:00:00Z"): RunResult =
   writeFile(box / "config.yaml", yaml)
