@@ -2,6 +2,7 @@
 <img src="docs/logo.svg" width="128" alt="">
 <h1>Forcella</h1>
 <p>What your forks miss, and what you have not contributed back.</p>
+<p><a href="https://tmnd1991.github.io/forcella/">Dashboard</a> · <a href="https://tmnd1991.github.io/forcella/guide/">Guide</a> · <a href="https://tmnd1991.github.io/forcella/model.html">Model</a></p>
 </div>
 
 A *forcella* is a narrow pass in the Dolomites. The word also means a fork.
