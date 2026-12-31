@@ -1,0 +1,255 @@
+{
+  "watch": {
+    "id": "atlcli",
+    "fork": "agile-lab-dev/atlcli",
+    "upstream": "BjoernSchotte/atlcli",
+    "forkBranch": "main",
+    "upstreamBranch": "main",
+    "upstreamPath": "",
+    "baseline": {
+      "forkSideFrom": "",
+      "upstreamSideFrom": ""
+    },
+    "overrides": []
+  },
+  "state": "Compared",
+  "error": "",
+  "forkTip": "ea625ff558b3cd6f25378103bfd0a26d1e1eb3cb",
+  "upstreamTip": "f784f5dad45b9548d4a6143d3731e04a173a9330",
+  "diffs": {
+    "missing from fork": {
+      "baseline": "f784f5dad45b9548d4a6143d3731e04a173a9330",
+      "total": 0,
+      "outside": 0,
+      "commits": []
+    },
+    "missing from upstream": {
+      "baseline": "f784f5dad45b9548d4a6143d3731e04a173a9330",
+      "total": 22,
+      "outside": 0,
+      "commits": [
+        {
+          "commit": {
+            "sha": "b12636e46cdc7856375211d181c0d2e2f12d64b4",
+            "author": "Antonio Murgia",
+            "date": "2026-12-21T14:06:08+01:00",
+            "subject": "chore(release): release from the agile-lab-dev fork"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "d87f36dbc4ecbc40c0f5a49484a8233822f4fce8",
+            "author": "Antonio Murgia",
+            "date": "2026-12-21T14:15:53+01:00",
+            "subject": "Merge pull request #1 from agile-lab-dev/chore/company-fork"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "f76f21be1f5bf841e8b068ec2b6a0695faa10796",
+            "author": "Antonio Murgia",
+            "date": "2026-12-15T17:38:28+01:00",
+            "subject": "feat(confluence): support the Narva Mermaid macro"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "96166e7c2ceb17efa77d7e21327d8c11f45ce07b",
+            "author": "Antonio Murgia",
+            "date": "2026-12-15T17:43:22+01:00",
+            "subject": "feat(confluence): let a synced folder choose the Mermaid macro"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "22b8384cf9e7612ce5f2b9325b067fb9c059a082",
+            "author": "Antonio Murgia",
+            "date": "2026-12-15T18:05:04+01:00",
+            "subject": "chore(confluence): update API closure classification"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "72cd0cbdef524837a1c6b0c11e79788874072219",
+            "author": "Antonio Murgia",
+            "date": "2026-12-21T14:16:10+01:00",
+            "subject": "Merge pull request #2 from agile-lab-dev/feat/narva-mermaid-macro"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "743394de2294e543f07c8804a42b6659ea5def1e",
+            "author": "Antonio Murgia",
+            "date": "2026-12-21T14:32:16+01:00",
+            "subject": "chore(release): v2026.12.101"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "71d1ea346ce7403ec47ac755f9095c6f4d765f3d",
+            "author": "Antonio Murgia",
+            "date": "2026-12-21T14:37:03+01:00",
+            "subject": "Merge pull request #3 from agile-lab-dev/codex/release-2026.12.101-743394de"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "7962c48a91830fbe2baa2b68a1eb1a32dd108fcd",
+            "author": "Antonio Murgia",
+            "date": "2026-12-22T02:44:22+01:00",
+            "subject": "fix(confluence): read Cloud content through v2 where v1 answers 410"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "6977f8a9588aefb01711d7d1fb40594e3b89cff2",
+            "author": "Antonio Murgia",
+            "date": "2026-12-22T06:58:16+01:00",
+            "subject": "test(extension): answer Cloud v2 reads in packed browser fixtures"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "b2fefced8f13a830fe4ec3e4b582ddf837f7bb6d",
+            "author": "Antonio Murgia",
+            "date": "2026-12-22T07:12:48+01:00",
+            "subject": "Merge pull request #4 from agile-lab-dev/fix/cloud-v1-content-410"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "4f8fcda013822af0f134230028cd7dc4ff66d2dd",
+            "author": "Antonio Murgia",
+            "date": "2026-12-22T07:24:06+01:00",
+            "subject": "chore(release): v2026.12.102"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "d94ae6e17b37c36f48bf1fea4ea7787a22ca10e5",
+            "author": "Antonio Murgia",
+            "date": "2026-12-22T07:29:55+01:00",
+            "subject": "Merge pull request #5 from agile-lab-dev/codex/release-2026.12.102-4f8fcda0"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "0bf6872c08795aae676cff9287ceacf379d92c29",
+            "author": "Antonio Murgia",
+            "date": "2026-12-22T12:57:54+01:00",
+            "subject": "fix(confluence): push valid XHTML and keep image placement"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "3c7faedd3d53a35a9b42ed4185442ca2e9620cac",
+            "author": "Antonio Murgia",
+            "date": "2026-12-22T13:13:14+01:00",
+            "subject": "Merge pull request #6 from agile-lab-dev/fix/storage-hr-image-alignment"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "e5a8541cfd7d61ecd35001872e8a2d4b58e1a82b",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T20:03:33+01:00",
+            "subject": "fix(confluence): use v2 content writes on Cloud"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "5d55857dcf71b909300bd3b9d6015c96b2f156a9",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T20:10:58+01:00",
+            "subject": "chore(confluence): refresh api report"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "c54f0d2a329fc078e319e7af907e03bcae5f1aa9",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T20:42:11+01:00",
+            "subject": "Merge pull request #7 from agile-lab-dev/fix/cloud-v1-writes-410"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "6aebac6b75780e014ac591882b39beb0f034bde4",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T21:25:39+01:00",
+            "subject": "test(cli): mock v2 writes in the built shell e2e"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "c37d306a10f8ba7597566119b8405836c7e3e12d",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T21:55:31+01:00",
+            "subject": "Merge pull request #8 from agile-lab-dev/fix/nfs-e2e-v2-writes"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "146a9432de693c4159a14826e4a92bc324ea0bf3",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T22:05:49+01:00",
+            "subject": "chore(release): v2026.12.103"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "ea625ff558b3cd6f25378103bfd0a26d1e1eb3cb",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T22:10:38+01:00",
+            "subject": "Merge pull request #9 from agile-lab-dev/codex/release-2026.12.103-146a9432"
+          },
+          "status": "Merge",
+          "reason": ""
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

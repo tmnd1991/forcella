@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "bifrost-cli",
+    "step": "Fetch",
+    "state": "Fetched",
+    "detail": ""
+  },
+  {
+    "repo": "atlcli",
+    "step": "Fetch",
+    "state": "Fetched",
+    "detail": ""
+  },
+  {
+    "repo": "bifrost-cli",
+    "step": "ResolveBaseline",
+    "state": "Fetched",
+    "detail": ""
+  },
+  {
+    "repo": "atlcli",
+    "step": "ResolveBaseline",
+    "state": "Fetched",
+    "detail": ""
+  },
+  {
+    "repo": "bifrost-cli",
+    "step": "ListCommits",
+    "state": "Fetched",
+    "detail": ""
+  },
+  {
+    "repo": "atlcli",
+    "step": "ListCommits",
+    "state": "Fetched",
+    "detail": ""
+  },
+  {
+    "repo": "bifrost-cli",
+    "step": "Classify",
+    "state": "Compared",
+    "detail": ""
+  },
+  {
+    "repo": "atlcli",
+    "step": "Classify",
+    "state": "Compared",
+    "detail": ""
+  }
+]

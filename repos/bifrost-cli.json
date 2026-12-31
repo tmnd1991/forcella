@@ -1,0 +1,687 @@
+{
+  "watch": {
+    "id": "bifrost-cli",
+    "fork": "agile-lab-dev/bifrost-cli",
+    "upstream": "maximhq/bifrost",
+    "forkBranch": "main",
+    "upstreamBranch": "dev",
+    "upstreamPath": "cli",
+    "baseline": {
+      "forkSideFrom": "e95fdc5",
+      "upstreamSideFrom": "88772da2a"
+    },
+    "overrides": [
+      {
+        "commit": "88b2f98c9",
+        "action": "ported",
+        "reason": "go 1.27.5 already set by fork commit af041c14c"
+      },
+      {
+        "commit": "8ae524097",
+        "action": "ported",
+        "reason": "go 1.27.5 already set by fork commit af041c14c"
+      }
+    ]
+  },
+  "state": "Compared",
+  "error": "",
+  "forkTip": "3e45a8573439fbaf80bfdfdf51365c4e3e600162",
+  "upstreamTip": "94368866836c8e987e0427ddaa9a8471e273af37",
+  "diffs": {
+    "missing from fork": {
+      "baseline": "88772da2a032fcd386bf41d6c1c86134e9f04b14",
+      "total": 4,
+      "outside": 0,
+      "commits": [
+        {
+          "commit": {
+            "sha": "8ae52409740d2edbe4537544100ff5b44ccf5bd3",
+            "author": "akshaydeo",
+            "date": "2026-12-28T21:57:25+05:30",
+            "subject": "backmerge"
+          },
+          "status": "Excluded",
+          "reason": "ported: go 1.27.5 already set by fork commit af041c14c"
+        },
+        {
+          "commit": {
+            "sha": "88b2f98c9df27509a81ddcba966d0b4dbc142b78",
+            "author": "Akshay Deo",
+            "date": "2026-12-27T23:17:18-08:00",
+            "subject": "chore: move to Go 1.27.5 (#11719)"
+          },
+          "status": "Excluded",
+          "reason": "ported: go 1.27.5 already set by fork commit af041c14c"
+        },
+        {
+          "commit": {
+            "sha": "e209861f904395e47f4a7e0a4f68a9799142f2e9",
+            "author": "Akshay Deo",
+            "date": "2026-12-28T04:17:36-08:00",
+            "subject": "V2.10.0 (#11750) --skip-core-test"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "74ee83a43a9b656f7fb4623e8badeae00e7fb822",
+            "author": "akshaydeo",
+            "date": "2026-12-28T22:55:54+05:30",
+            "subject": "Merge branch 'main' into dev"
+          },
+          "status": "Merge",
+          "reason": ""
+        }
+      ]
+    },
+    "missing from upstream": {
+      "baseline": "e95fdc50738247c4aab20f5d71553b3b55a2a2ec",
+      "total": 60,
+      "outside": 0,
+      "commits": [
+        {
+          "commit": {
+            "sha": "4f3f834b78d772ba1e29997086efadbb74826bdc",
+            "author": "Antonio Murgia",
+            "date": "2026-12-24T15:51:10+01:00",
+            "subject": "feat(cli): configure Claude Code models per role"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "b742bdf8535d153d4edc605bec2f26c7c15db920",
+            "author": "Antonio Murgia",
+            "date": "2026-12-24T15:55:51+01:00",
+            "subject": "Merge pull request #1 from agile-lab-dev/feat/claude-role-models"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "6319e4284fd74696db0d965c09d2ba850ad9f3c6",
+            "author": "Antonio Murgia",
+            "date": "2026-12-24T16:18:39+01:00",
+            "subject": "chore(cli): adopt the lab toolkit and build from the upstream OpenAPI spec"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "873257ad95617525c2959df82cdab3dc9ae4f7e2",
+            "author": "Antonio Murgia",
+            "date": "2026-12-24T16:27:04+01:00",
+            "subject": "Use remote skills, delete local ones"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "2b922aa2e33e3d5e7e93421a24a5e5c20ce8c876",
+            "author": "Antonio Murgia",
+            "date": "2026-12-24T16:27:21+01:00",
+            "subject": "Merge pull request #2 from agile-lab-dev/chore/lab-toolkit"
+          },
+          "status": "Merge",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "af041c14cf6427beb0bf125cd8da886a10e01a3d",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T11:16:40+01:00",
+            "subject": "docs(cli): plan quality gates and CI (#4)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "03b6222afe6ef25e04c1cb7ea178140a0f311daf",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T11:17:00+01:00",
+            "subject": "chore(cli): bring quality gates parts 2 and 3 into the plan branch (#12)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "fa9780a4379ffd2a62c6c27837f8729bd1b1b15c",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T11:17:52+01:00",
+            "subject": "chore(cli): lint and dead code gates (4/7) (#10)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "0d3ab931034fae44a6bf7558fa61028eb762d7e4",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T11:18:05+01:00",
+            "subject": "chore(cli): limit Go files to 500 lines (5/7) (#11)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "3ec00e824eab6e989c4c4b1120249487fe3b2162",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T11:18:29+01:00",
+            "subject": "chore(cli): limit function length and complexity (6/7) (#13)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "648e3504670632f9b62ba66fbdd6363c8a29b9dc",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T11:18:42+01:00",
+            "subject": "test(cli): fuzz tests and upstream drift check (7/7) (#14)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "e98f72e97784b810ebe4b7a67a541e11a1f9f4a5",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T16:57:46+01:00",
+            "subject": "docs(cli): add one-time golden files reduction reminder (#31)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "423aa73db4ba7e25af68a47d30cf4342740c1866",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T21:06:14+01:00",
+            "subject": "feat(cli): configure Copilot Chat models in VS Code (#5)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "9bb5b84f675cc784092f67e624311647f27a24d6",
+            "author": "Antonio Murgia",
+            "date": "2026-12-25T21:07:30+01:00",
+            "subject": "feat(cli): release from git tags with GitHub Releases and install scripts (#30)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "3e605eb80f1c6ab06cbf0a3657c57c226236f207",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T17:30:39+01:00",
+            "subject": "feat(cli): record gateway model prices in agent cost stats (#33)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "d96432b6830e21823aedaede17a33b75b4465132",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T18:23:55+01:00",
+            "subject": "fix(cli): list every gateway chat model in Pi and OpenCode (#35)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "07e5689c7224394bf331bb6029298cc626428e4e",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T18:38:59+01:00",
+            "subject": "fix(cli): type q and y while editing on the Ready screen (#36)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "c31c57d82a69aa0daa770a92910168ae5ca370d9",
+            "author": "Antonio Murgia",
+            "date": "2026-12-26T20:45:00+01:00",
+            "subject": "feat(cli): rebrand as Agile Lab and add a documentation site (#37)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "41c10e84835187b4514a1a4fb691e9d5335f012c",
+            "author": "Antonio Murgia",
+            "date": "2026-12-27T09:54:50+01:00",
+            "subject": "feat(cli): support GitHub Copilot CLI (#41)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "5ce1b164b5257134eaaa4c4f18a271f3246f358b",
+            "author": "Antonio Murgia",
+            "date": "2026-12-27T10:15:10+01:00",
+            "subject": "fix(cli): clear the screen when quitting the Home screen (#45)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "652b9ee74e5dabbf025f7ec97562005359783553",
+            "author": "Antonio Murgia",
+            "date": "2026-12-27T15:32:27+01:00",
+            "subject": "feat(cli): configure Claude Code with SSO and generate docs from code (#47)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "194a81f4bdd6a3bf81cfe5aff493a853eef32218",
+            "author": "Antonio Murgia",
+            "date": "2026-12-27T17:08:44+01:00",
+            "subject": "fix(cli): keep Pi's models when the model list is unavailable (#50)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "b557ae688fab062fac93e252829c487794cf458a",
+            "author": "Antonio Murgia",
+            "date": "2026-12-27T18:30:04+01:00",
+            "subject": "fix(cli): show help instead of running the command (#51)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "80a8add83f04f8823618a3a584a3f915789e91ef",
+            "author": "Antonio Murgia",
+            "date": "2026-12-27T20:29:09+01:00",
+            "subject": "fix(cli): stop the key readers busy-looping on macOS (#52)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "e8559af53a02e7e7020aeff611088430259ee878",
+            "author": "Antonio Murgia",
+            "date": "2026-12-28T11:13:28+01:00",
+            "subject": "feat(cli)!: remove tab mode (#55)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "82988f1b1098606f364edc69434f147e7b55c0b4",
+            "author": "Antonio Murgia",
+            "date": "2026-12-28T15:42:07+01:00",
+            "subject": "chore(cli): add a script that installs the checkout over the release (#58)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "6650f6d0de9ad403a8b275a0da46cce58362580f",
+            "author": "Antonio Murgia",
+            "date": "2026-12-28T16:14:23+01:00",
+            "subject": "feat(cli): save launcher changes on exit, with Quit & Save and Quit & Discard (#57)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "b23cf7f38e62d0d4471864997b0a9adc509bf7a0",
+            "author": "Antonio Murgia",
+            "date": "2026-12-28T16:37:55+01:00",
+            "subject": "fix(cli): stop a redirect loop after 10 requests (#60)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "6093b70a313427d4babf1e9a47659954036ddf3e",
+            "author": "Antonio Murgia",
+            "date": "2026-12-28T16:51:12+01:00",
+            "subject": "fix(cli): center the install prompt for a missing coding agent (#61)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "a4ce229edd13dc41941578f205c41e76a2691405",
+            "author": "Antonio Murgia",
+            "date": "2026-12-28T17:45:33+01:00",
+            "subject": "feat(cli)!: block the launcher until the gateway accepts the credentials (#64)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "947fff34ea0393a57ad36b939e90973f2291df61",
+            "author": "Antonio Murgia",
+            "date": "2026-12-28T17:59:28+01:00",
+            "subject": "feat(cli)!: remove Gemini CLI support (#72)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "049b3264ed343447e4719bba06dbdd2b26e28d7b",
+            "author": "Antonio Murgia",
+            "date": "2026-12-29T07:26:41+01:00",
+            "subject": "feat(cli)!: remove worktree support (#73)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "ff70197488b5089e3686aae1ae25eb70dd3e81a5",
+            "author": "Antonio Murgia",
+            "date": "2026-12-29T14:06:25+01:00",
+            "subject": "feat(cli): start coding agents in git worktrees (#74)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "d530ef855649ee9ae3cbd4fc011eaf22988c124b",
+            "author": "Antonio Murgia",
+            "date": "2026-12-29T14:24:48+01:00",
+            "subject": "fix(cli): enable thinking for Pi models (#75)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "2c54d0d7b5244f115fc8652d5e4560085e74e100",
+            "author": "Antonio Murgia",
+            "date": "2026-12-29T16:02:26+01:00",
+            "subject": "fix(cli): skip the gateway check in print-token while the token is fresh (#76)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "61814dd99b1b7f8558bebaab27af0e9a36f83981",
+            "author": "Antonio Murgia",
+            "date": "2026-12-29T18:55:38+01:00",
+            "subject": "feat(cli)!: keep credentials out of Pi files and refresh SSO tokens (#77)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "6ed66fe39fb4202bd3e3b7aa75d9c9650223a432",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T08:52:28+01:00",
+            "subject": "feat(cli)!: keep credentials out of Copilot files (#79)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "a702013a6056683284c567a3be0d49a3fc9da8a3",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T10:29:47+01:00",
+            "subject": "feat(cli): copy the virtual key for configure vscode (#80)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "c2365a9ba4946bc85cd4555adf5d84335f39936d",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T11:05:14+01:00",
+            "subject": "feat(cli)!: keep credentials out of Claude Code settings (#82)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "209ffb782d60e790cb581769b27f24fb47ba451c",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T11:53:01+01:00",
+            "subject": "feat(cli): open the launcher at once and load its checks in place (#84)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "39b883353b64f579046c7c77257e0ce015167757",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T12:33:35+01:00",
+            "subject": "feat(cli): group the launcher's Ready screen and shrink the logo to one line (#86)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "8766be5693cbe3c59c205cda1d86dd4c8db33258",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T14:16:48+01:00",
+            "subject": "feat(cli): offer reasoning effort levels in VS Code and Copilot CLI (#89)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "901c678b4c4ccf5db84a30c9cd48024b06459b87",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T14:39:05+01:00",
+            "subject": "docs(cli): add a playful documentation home page drawn from the code (#87)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "5bdbc1c0fdfdaa6d05aba013f988e1b27bcc82a3",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T14:56:43+01:00",
+            "subject": "fix(cli): sign out of SSO before config set base-url changes the gateway (#91)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "6e54060c4ffd038f4c8b125f4093e5310a8eb7f2",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T15:01:40+01:00",
+            "subject": "fix(cli): copy ignored files from a .worktreeinclude directory git does not ignore (#92)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "444370bdb41cdc008b8b09e652d9affdae4cf145",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T15:27:42+01:00",
+            "subject": "fix(cli): send the request body of skills bump-all-version (#93)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "fab0b69b2c9f2225a069fb5436fc2b2da7e57822",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T16:04:42+01:00",
+            "subject": "fix(cli)!: fail ad hoc auth logout and clear-* without a named context (#96)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "0c1ae3b29909744fc54c79249163387a9d54d736",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T16:08:51+01:00",
+            "subject": "fix(cli)!: require --yes for every operation the gateway marks destructive (#97)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "0f3f8672dc6db95f30f22951b87d6e38c17b9ff9",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T16:51:37+01:00",
+            "subject": "fix(cli)!: keep multi-line TOML values intact in Codex config (#95)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "ac75b9c304b64419ffb4cd1076ba8a1bfdd7f712",
+            "author": "Antonio Murgia",
+            "date": "2026-12-30T20:41:19+01:00",
+            "subject": "feat(cli)!: supply Claude Code's MCP server with a headers helper (#98)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "a4df247847f4809eed214a0d5796e372815909da",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T09:17:54+01:00",
+            "subject": "feat(cli)!: resolve the launcher and direct launches by one precedence (#107)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "799e97f82be54068fc439f7279afeba0c43ddf4a",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T09:51:07+01:00",
+            "subject": "fix(cli)!: print no stored identity for another token in auth whoami (#109)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "7aacb117a5683cd7f00327511841fe3fc1f4fe8f",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T10:13:10+01:00",
+            "subject": "feat(cli)!: remove Antigravity CLI support (#110)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "bed5b30883435964359f91c23f4552a868f699d5",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T10:25:09+01:00",
+            "subject": "docs: describe the stacked pull request workflow (#120)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "0aa529bedf444003578dffb712b6a2bf3371479a",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T11:41:26+01:00",
+            "subject": "feat(cli)!: supply Codex CLI's credential from an auth command (#121)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "9fd803bf22eb15d110b2b722dba303393df9f7c6",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T11:41:26+01:00",
+            "subject": "feat(cli)!: supply OpenCode's credential from an auth command (#122)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "2e26ce89c3b0b2b1d77dfe3d6bd5c8a81b60a908",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T12:17:58+01:00",
+            "subject": "fix(cli)!: stop printing user:password from the gateway URL (#124)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "24345edbb2a399ceafa3f4811677f9b15c7f7000",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T13:02:30+01:00",
+            "subject": "fix(cli): launch agents directly with the legacy virtual key, as the launcher does (#125)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "9f21aa04f41e858675df87ffed7ea338a4919e65",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T13:59:01+01:00",
+            "subject": "feat(cli): choose a project in the launcher and read it from .bifrost.yaml (#126)"
+          },
+          "status": "Missing",
+          "reason": ""
+        },
+        {
+          "commit": {
+            "sha": "3e45a8573439fbaf80bfdfdf51365c4e3e600162",
+            "author": "Antonio Murgia",
+            "date": "2026-12-31T14:06:21+01:00",
+            "subject": "fix(cli): tell a refused project from a rejected credential, and fix review findings (#127)"
+          },
+          "status": "Missing",
+          "reason": ""
+        }
+      ]
+    }
+  },
+  "warnings": []
+}
