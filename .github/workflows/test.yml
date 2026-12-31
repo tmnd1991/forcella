@@ -21,4 +21,6 @@ jobs:
       - run: nimble test -y
       - run: nimble build -y
       - run: ./fork_ranger check
+      # nimib needs libpcre, which the runner image lacks
+      - run: sudo apt-get update && sudo apt-get install -y libpcre3
       - run: nimble buildguide -y
