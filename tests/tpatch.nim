@@ -1,5 +1,5 @@
 import std/[os, osproc, strutils, unittest]
-import forcella/[config, domain, patch]
+import forcella/[config, domain, invariants, patch]
 import repos
 
 const
@@ -53,6 +53,10 @@ proc checkAdds(yaml: string, choices: varargs[Choice]) =
     check at < lines.len
     inc at
 
+func without(c: Config, watch: int): Config =
+  result = c
+  result.watches[watch].overrides.setLen 0
+
 proc rejection(yaml: string, choices: varargs[Choice]): string =
   try: discard buildPatch("forcella.yaml", yaml, choices)
   except ConfigError as e: return e.msg
@@ -98,6 +102,20 @@ suite "the patch of the configuration":
     for empty in ["[]", "null", "[{commit: abcdef1, action: ignore, reason: x}]"]:
       check "by hand" in rejection(Plain.replace("me/one", "me/one\n    overrides: " & empty), choice("one", A))
     check "by hand" in rejection("version: 1\nwatches: [{id: x, fork: me/x, upstream: them/x}]\n", choice("x", A))
+
+  test "the invariants catch a patch that does something else":
+    let old = parseConfig(Plain)
+    let chosen = choice("one", A)
+    var good = old
+    good.watches[0].overrides.add chosen.override
+    check patchAddsExactly(old, good, [chosen]).len == 0
+    check patchAddsExactly(old, old, [chosen]).len > 0
+    check patchAddsExactly(old, good, []).len > 0
+    check patchAddsExactly(old, good.without(1), [chosen]).len > 0
+    good.watches[1].fork = "me/other"
+    check patchAddsExactly(old, good, [chosen]).len > 0
+    check patchKeepsEveryLine("a\n# b\nc", "a\nc").len == 1
+    check patchKeepsEveryLine("a\n# b\nc", "a\n# b\nnew\nc\n").len == 0
 
   test "a choice that makes no valid override is refused":
     check "needs a reason" in rejection(Plain, choice("one", A, "  "))

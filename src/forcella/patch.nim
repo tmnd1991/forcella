@@ -3,14 +3,9 @@
 
 import std/[algorithm, strutils]
 import yammy
-import domain, config
+import domain, config, invariants
 
 type
-  Choice* = object ## an override waiting to be written in the configuration
-    watch*: string
-    subject*: string ## of the commit: shown to the user, never written
-    override*: Override
-
   Place[T] = object ## a value of the YAML and where it is written
     value: T
     found: bool
@@ -65,8 +60,9 @@ func lastLine(yaml: string, lines: openArray[string], p: Place, commentsFrom: in
       lines[result + 1].indentation >= commentsFrom:
     inc result
 
-proc insertions(yaml: string, lines: openArray[string], choices: openArray[Choice]): seq[Insertion] =
-  for w in yaml.fromYaml(ConfigPlace).watches:
+func insertions(yaml: string, lines: openArray[string], choices: openArray[Choice]): seq[Insertion] =
+  var issue = "" # none: `parseConfig` has already accepted this text
+  for w in yaml.parsed(ConfigPlace, issue, strict = false).watches:
     let o = w.value.overrides
     if items(choices, w.value.id, 0).len == 0: continue
     result.add(
@@ -78,7 +74,7 @@ proc insertions(yaml: string, lines: openArray[string], choices: openArray[Choic
       else:
         Insertion(after: lastLine(yaml, lines, o, max(o.col, w.col + 1)),
                   lines: items(choices, w.value.id, o.col)))
-  result.sort(proc (a, b: Insertion): int = cmp(a.after, b.after))
+  result.sort(func (a, b: Insertion): int = cmp(a.after, b.after))
 
 type Edit = object ## one line of the diff
   sign: char
@@ -131,31 +127,30 @@ func contains*(w: Watch, sha: string): bool =
   for o in w.overrides:
     if sha.startsWith(o.commit): return true
 
-proc buildPatch*(path, yaml: string, choices: openArray[Choice]): string =
-  ## A patch of `yaml` that only inserts lines. Raises `ConfigError` rather than give one
-  ## whose result is not the old configuration plus exactly `choices`.
+func buildPatch*(path, yaml: string, choices: openArray[Choice]): string =
+  ## A patch of `yaml` that adds `choices`. Raises `ConfigError` rather than give one that
+  ## breaks the invariants.
   let old = parseConfig(yaml)
-  var expected = old
   for c in choices:
     var found = false
-    for w in expected.watches.mitems:
-      if w.id == c.watch:
-        found = true
-        if c.override.commit in w:
-          raise newException(ConfigError, "watch '" & w.id & "' already overrides " & c.override.commit)
-        w.overrides.add c.override
+    for w in old.watches:
+      if w.id != c.watch: continue
+      found = true
+      if c.override.commit in w:
+        raise newException(ConfigError, "watch '" & w.id & "' already overrides " & c.override.commit)
     if not found: raise newException(ConfigError, "watch '" & c.watch & "' is not in " & path)
-  discard validate(expected)
   let lines = block:
     var all = yaml.split('\n')
     for i in 0 ..< all.high: all[i].add '\n'
     if all[^1].len == 0: all.setLen(all.len - 1)
     all
   let diff = edits(lines, insertions(yaml, lines, choices))
-  let outcome = try: parseConfig(patched(diff)) except ConfigError: Config()
-  if outcome != expected:
+  let after = patched(diff)
+  let outcome = try: parseConfig(after) except ConfigError: Config()
+  if patchAddsExactly(old, outcome, choices).len > 0 or patchKeepsEveryLine(yaml, after).len > 0:
     raise newException(ConfigError, "the overrides in " & path &
       " are not written one key per line, so lines cannot just be inserted: edit it by hand")
+  discard validate(outcome)
   unifiedDiff(path, diff)
 
 func applyCommand*(patch: string): string =

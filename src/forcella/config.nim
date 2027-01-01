@@ -10,9 +10,14 @@ const
   IdChars = {'a'..'z', '0'..'9', '-', '_'}
   BranchChars = {'a'..'z', 'A'..'Z', '0'..'9', '-', '_', '.', '/'}
 
-proc parseConfig*(yaml: string): Config =
+template parsed*(yaml: string, T: typedesc, issue: var string, strict: bool): untyped =
+  ## yammy reads only its arguments, but its recursion hides that from the compiler. The
+  ## promise is made here, around the parser alone: what calls it is still checked.
+  {.cast(noSideEffect).}: yaml.fromYaml(T, issue, strict)
+
+func parseConfig*(yaml: string): Config =
   var issue = ""
-  result = yaml.fromYaml(Config, issue, strict = true)
+  result = yaml.parsed(Config, issue, strict = true)
   if issue.len > 0: # yammy lists every enum value, the sentinel too
     raise newException(ConfigError, issue.replace("one of: noAction, ", "one of: "))
 
@@ -70,7 +75,7 @@ func problems*(c: Config): seq[string] =
         result.add at & "override " & o.commit & " needs an action: ignore or ported"
       if o.reason.strip.len == 0: result.add at & "override " & o.commit & " needs a reason"
 
-proc validate*(c: Config): Config =
+func validate*(c: Config): Config =
   result = applyDefaults(c)
   let found = problems(result)
   if found.len > 0: raise newException(ConfigError, found.join("\n"))

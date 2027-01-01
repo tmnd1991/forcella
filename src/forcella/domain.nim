@@ -25,6 +25,11 @@ type
     action*: OverrideAction
     reason*: string
 
+  Choice* = object ## an override chosen on the dashboard, not yet in the configuration
+    watch*: string
+    subject*: string ## of the commit: shown to the user, never written
+    override*: Override
+
   Baseline* = object
     forkSideFrom*: string
     upstreamSideFrom*: string

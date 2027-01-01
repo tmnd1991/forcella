@@ -60,6 +60,7 @@ th:last-child,td:last-child{padding-right:0}.log td:not(.subject){color:var(--mu
 .chip{display:inline-block;margin-right:.6rem;padding:.05rem .55rem;border:1px solid var(--line);border-radius:99px;font-size:.8125rem;color:var(--teal);background:var(--surface)}
 
 button.quiet{padding:.45rem .8rem;font-size:.875rem;background:var(--surface);color:var(--teal);border:1px solid var(--line)}button.quiet:hover{border-color:currentColor}
+button:disabled{opacity:.5;cursor:default}
 .act .quiet{padding:.95rem 1.5rem;font-size:1.0625rem;line-height:1}
 .choice:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.4rem 0 .2rem;font-size:.875rem}.choice .chip{margin:0}
 .choice form{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;width:100%}.choice label{flex:1 1 14rem;color:var(--muted)}

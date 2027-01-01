@@ -22,11 +22,15 @@ The design is in [phylosophy.md](phylosophy.md). Here is what was settled or add
    `ridge.svg` embedded at compile time) and load nothing external. Raw logo orange and pink
    are for drawings only: text uses darker variants, to stay readable.
 10. **The dashboard edits overrides by making a patch**, never by writing. `patch.nim` finds
-    where to insert lines with yammy's own parser, then parses its result: if that is not the
-    old configuration plus exactly the choices (a `[...]` list, for instance), it refuses.
-    Commits are written with their full SHA.
+    where to insert lines with yammy's own parser, then parses its result: if that breaks the
+    invariants on patches (a `[...]` list, for instance), it refuses. Commits are written with
+    their full SHA. What the page does is in the model (`ChoiceFlow`, `TrayFlow`);
+    `edit.nim` interprets it.
 11. **`edit.nim` is compiled to JavaScript while the program compiles** and published once as
     `edit.js`, about 70 kB compressed: most of it is the YAML parser.
+12. **One promise the compiler cannot check**: `config.parsed` declares yammy's parser free of
+    side effects, because its recursion hides it. It wraps the parser alone, so that
+    `parseConfig`, `validate` and `buildPatch` can be `func`s.
 
 ## To verify
 
