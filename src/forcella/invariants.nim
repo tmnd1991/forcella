@@ -58,3 +58,39 @@ func promptCitesOnlyItsDiff*(prompt: string, s: Snapshot, d: Direction): seq[str
         for sha in known:
           if sha.startsWith(word): found = true
         if not found: result.add s.watch.id & ": prompt cites unknown commit " & word
+
+func patchAddsExactly*(old, patched: Config, choices: openArray[Choice]): seq[string] =
+  ## 6. a patched configuration is the old one plus exactly the choices
+  if patched.version != old.version or patched.defaults != old.defaults or
+      patched.watches.len != old.watches.len:
+    return @["the patch changes more than the overrides"]
+  var added = 0
+  for i, before in old.watches:
+    var after = patched.watches[i]
+    let overrides = after.overrides
+    after.overrides = before.overrides
+    if after != before: result.add before.id & ": the patch changes more than the overrides"
+    let kept = before.overrides.len
+    if overrides.len < kept or overrides[0 ..< kept] != before.overrides:
+      result.add before.id & ": the patch changes an existing override"
+      continue
+    for o in overrides[kept .. ^1]:
+      inc added
+      var chosen = false
+      for c in choices:
+        if c.watch == before.id and c.override == o: chosen = true
+      if not chosen: result.add before.id & ": the patch adds " & o.commit & ", which nobody chose"
+    for c in choices:
+      if c.watch == before.id and c.override notin overrides[kept .. ^1]:
+        result.add before.id & ": the patch leaves out " & c.override.commit
+  if added != choices.len:
+    result.add $choices.len & " choices, " & $added & " overrides added"
+
+func patchKeepsEveryLine*(old, patched: string): seq[string] =
+  ## 7. a patch only inserts: every old line, comments included, is still there, in order
+  let lines = patched.splitLines
+  var at = 0
+  for line in old.splitLines:
+    while at < lines.len and lines[at] != line: inc at
+    if at == lines.len: return @["the patch loses the line: " & line]
+    inc at

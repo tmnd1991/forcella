@@ -23,6 +23,12 @@ func lifecycleGraph*(): string =
     result.add "  " & $t.src & " --> " & $t.dst & ": " & t.label & "\n"
   result.add "  " & $Published & " --> [*]\n"
 
+func flowGraph*[S, E](flow: openArray[Edge[S, E]], ends: set[S]): string =
+  result = "stateDiagram-v2\n  [*] --> " & $S.low & "\n"
+  for e in flow:
+    result.add "  " & $e.src & " --> " & $e.dst & ": " & $e.on & "\n"
+  for s in ends: result.add "  " & $s & " --> [*]\n"
+
 func decisionGraph*(): string =
   result = "flowchart TD\n  S([\"commit of the source after the baseline\"]) --> Q0\n"
   for i, rule in Rules:
@@ -54,6 +60,12 @@ func diagrams*(): seq[View] =
          note: "Each commit is asked these questions in order. The first yes decides.",
          head: @["Question", "Status"],
          rows: Rules.mapIt(@[$it.fact, $it.status]) & @[@["otherwise", $Otherwise]]),
+    View(title: "Choosing an override", mermaid: flowGraph(ChoiceFlow, ChoiceEnds),
+         note: "What each missing commit goes through on the page of its watch.",
+         head: @["From", "To", "When"], rows: ChoiceFlow.mapIt(@[$it.src, $it.dst, $it.on])),
+    View(title: "Saving the choices", mermaid: flowGraph(TrayFlow, TrayEnds),
+         note: "The pending choices of every watch. A change discards the patch made before it.",
+         head: @["From", "To", "When"], rows: TrayFlow.mapIt(@[$it.src, $it.dst, $it.on])),
     View(title: "Prompts", mermaid: promptGraph(),
          note: "One template per direction, filled with the commits of the snapshot.",
          head: @["Direction", "Prompt"], rows: Direction.mapIt(@[$it, Prompts[it].title]))]

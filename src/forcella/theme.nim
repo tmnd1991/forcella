@@ -13,7 +13,7 @@ const
   # decorative: the name is written next to it
   Logo = staticRead("../../docs/logo.svg").replace("role=\"img\" aria-label=\"Forcella\"", "aria-hidden=\"true\"")
   Favicon = "data:image/svg+xml," & encodeUrl(staticRead("../../docs/favicon.svg"), usePlus = false)
-  Csp = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+  Csp = "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:"
 
   Script = """
 for (const b of document.querySelectorAll('button[data-copy]')) {

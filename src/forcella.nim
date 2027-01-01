@@ -54,11 +54,12 @@ proc main(): int =
     if r.violations.len > 0: return 1
   of "plan": stdout.write planText(loaded())
   of "check":
-    let problems = graphProblems(Steps, Sources)
+    let problems = modelProblems()
     if problems.len > 0:
       echo problems.join("\n")
       return 1
-    echo "model ok: ", Steps.len, " steps, ", Rules.len, " rules"
+    echo "model ok: ", Steps.len, " steps, ", Rules.len, " rules, ",
+      ChoiceFlow.len + TrayFlow.len, " edit transitions"
     echo "config ok: ", loaded().watches.len, " watch(es)"
   of "graph":
     for v in diagrams(): echo "%% ", v.title, "\n", v.mermaid

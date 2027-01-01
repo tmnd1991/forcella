@@ -2,7 +2,7 @@
 ## The `case` is exhaustive: a new step without an implementation does not compile.
 
 import std/[json, os, sequtils, sets, strutils]
-import domain, model, config, git, classify, invariants, prompt, site
+import domain, model, config, git, classify, invariants, prompt, site, editor
 
 type
   Options* = object
@@ -112,6 +112,7 @@ proc saveData(o: Options, snapshots: openArray[domain.Snapshot], trace: openArra
 
 proc run*(o: Options): RunResult =
   var config: Config
+  var source: Source
   var works: seq[Work]
   var pages: seq[Page]
   var trace: seq[TraceEvent]
@@ -131,7 +132,10 @@ proc run*(o: Options): RunResult =
   for step in order(Steps, Sources):
     case step.kind
     of LoadConfig:
-      config = parseConfig(readFile(o.configPath))
+      # git knows nothing of where an absolute path is in the repository
+      source = Source(path: if o.configPath.isAbsolute: o.configPath.extractFilename else: o.configPath.normalizedPath,
+                      yaml: readFile(o.configPath))
+      config = parseConfig(source.yaml)
     of Validate:
       config = validate(config)
       createDir(o.cacheDir)
@@ -151,10 +155,11 @@ proc run*(o: Options): RunResult =
         result.snapshots.add w.snapshot
       saveData(o, result.snapshots, trace)
     of BuildPages:
-      pages = buildPages(result.snapshots, o.now)
+      pages = buildPages(result.snapshots, o.now, source)
       result.violations.add everyWatchHasAPage(config.watches, pages.mapIt(it.path))
     of WriteSite:
       removeDir(o.siteDir / "repo")
       for p in pages: writeIfChanged(o.siteDir / p.path, p.html)
+      writeIfChanged(o.siteDir / ScriptPath, Script)
       for w in works.mitems: # in memory only: the saved state is the outcome of the comparison
         w.advance Published

@@ -2,7 +2,7 @@
 
 import std/[sequtils, strutils, strformat, times]
 import nimaki
-import domain, model, prompt, graph, theme
+import domain, model, prompt, graph, theme, editor
 
 type
   Page* = object
@@ -46,7 +46,7 @@ proc counts(s: Snapshot, page = ""): string =
           fmt"""<small>oldest from {esc human(min(dates), "yyyy-MM-dd", "d MMMM yyyy")}</small></a>""")
   result.add "</div>"
 
-proc indexPage(snapshots: openArray[Snapshot], lastRun: string): Page =
+proc indexPage(snapshots: openArray[Snapshot], lastRun: string, source: Source): Page =
   let path = pagePath(IndexPage)
   var body = lastRunLine(lastRun) & "\n<ul class=\"watches\">\n"
   for s in snapshots:
@@ -57,7 +57,7 @@ proc indexPage(snapshots: openArray[Snapshot], lastRun: string): Page =
         fmt"""<div class="counts"><div class="failed"><strong>Failed</strong><p>{esc s.error}</p><a href="{page}">See the full error</a></div></div>"""
       else: counts(s, page))
     body.add "</li>\n"
-  Page(path: path, html: layout(Pages[IndexPage].title, path, body & "</ul>", fmt"<h1>{Tagline}</h1>"))
+  Page(path: path, html: layout(Pages[IndexPage].title, path, body & "</ul>\n" & editor(source, ""), fmt"<h1>{Tagline}</h1>"))
 
 func commitTable(w: Watch, d: Direction, commits: seq[Classified]): string =
   result = """<table class="log"><thead><tr><th scope="col">Change</th><th scope="col">Commit</th><th scope="col">Author</th><th scope="col">Date</th></tr></thead><tbody>
@@ -65,7 +65,11 @@ func commitTable(w: Watch, d: Direction, commits: seq[Classified]): string =
   for c in commits:
     let chip = if c.status == Missing: "" else: fmt"""<span class="chip">{toLowerAscii($c.status)}</span>"""
     let reason = if c.reason.len > 0: fmt"""<span class="reason">{esc c.reason}</span>""" else: ""
-    result.add fmt"""<tr><td class="subject">{chip}{esc c.commit.subject}{reason}</td>""" &
+    var data, choice = ""
+    if c.status == Missing: # `edit.nim` fills the choice
+      data = " data-sha=\"" & esc(c.commit.sha) & "\" data-subject=\"" & esc(c.commit.subject) & "\""
+      choice = "<div class=\"choice\"></div>"
+    result.add fmt"""<tr{data}><td class="subject">{chip}{esc c.commit.subject}{reason}{choice}</td>""" &
       fmt"""<td><code>{link(commitUrl(w.source(d), c.commit.sha), c.commit.sha.short)}</code></td>""" &
       fmt"<td>{esc c.commit.author}</td><td>{esc c.day}</td></tr>" & "\n"
   result.add "</tbody></table>\n"
@@ -78,7 +82,7 @@ func diffSection(s: Snapshot, d: Direction): string =
   if diff.outside > 0: result.add fmt", {diff.outside} of them already reachable"
   result.add ".</p>\n"
   if missing.len > 0:
-    result.add fmt"""<div class="act"><button data-copy="prompt-{ord d}">{esc Prompts[d].button}</button>
+    result.add fmt"""<div class="act"><button data-copy="prompt-{ord d}">{esc Prompts[d].button}</button><button class="quiet" type="button" data-edit aria-pressed="false" hidden>Edit overrides</button>
 <details><summary>Show prompt</summary><textarea id="prompt-{ord d}" aria-label="{esc Prompts[d].title}" readonly>{esc buildPrompt(s, d)}</textarea></details></div>
 """ & commitTable(s.watch, d, missing)
   var handled: seq[Classified]
@@ -92,7 +96,7 @@ func diffSection(s: Snapshot, d: Direction): string =
 """ & commitTable(s.watch, d, handled) & "</details>\n"
   result.add "</section>\n"
 
-proc repoPage(s: Snapshot, lastRun: string): Page =
+proc repoPage(s: Snapshot, lastRun: string, source: Source): Page =
   let path = pagePath(RepoPage, s.watch.id)
   var body = fmt"""<div class="top"><div><h1>{esc s.watch.id}</h1>{route(s.watch)}{lastRunLine(lastRun)}</div>"""
   if s.state == Failed:
@@ -102,6 +106,7 @@ proc repoPage(s: Snapshot, lastRun: string): Page =
     body.add counts(s) & "</div>\n"
     for warning in s.warnings: body.add fmt"""<p class="bad">{esc warning}</p>""" & "\n"
     for d in Direction: body.add diffSection(s, d)
+  body.add editor(source, "../", s.watch.id)
   Page(path: path, html: layout(s.watch.id, path, body))
 
 proc modelPage(): Page =
@@ -116,10 +121,10 @@ proc modelPage(): Page =
       render(v.mermaid).svg)
   Page(path: path, html: layout(Pages[ModelPage].title, path, body))
 
-proc buildPages*(snapshots: openArray[Snapshot], lastRun: string): seq[Page] =
+proc buildPages*(snapshots: openArray[Snapshot], lastRun: string, source: Source): seq[Page] =
   for kind in PageKind:
     case kind
-    of IndexPage: result.add indexPage(snapshots, lastRun)
+    of IndexPage: result.add indexPage(snapshots, lastRun, source)
     of RepoPage:
-      for s in snapshots: result.add repoPage(s, lastRun)
+      for s in snapshots: result.add repoPage(s, lastRun, source)
     of ModelPage: result.add modelPage()

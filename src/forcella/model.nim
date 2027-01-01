@@ -117,6 +117,91 @@ const
   ]
   Otherwise* = Missing
 
+# ----------------------------------------------------------- edit overrides ---
+
+type
+  Edge*[S, E] = object ## in state `src`, event `on` leads to `dst`
+    src*: S
+    on*: E
+    dst*: S
+
+  ChoiceState* = enum ## of each missing commit on the page of a watch
+    Listed, Offered, Asked, Chosen, Written
+
+  ChoiceEvent* = enum
+    startEditing = "edit overrides"
+    stopEditing = "done editing"
+    pickAction = "ignore or ported"
+    cancelReason = "cancel"
+    giveReason = "add, with a reason"
+    findChosen = "chosen in another tab or visit"
+    undoChoice = "undo or remove"
+    findWritten = "a run has it in the YAML"
+
+  TrayState* = enum ## of the pending choices, all watches together
+    NoChoices, Collected, Ready, Refused
+
+  TrayEvent* = enum
+    changeChoices = "choices change"
+    loseChoices = "no choice left"
+    makePatch = "save, invariants hold"
+    refusePatch = "save, no valid patch"
+
+const
+  ChoiceFlow* = [ # an event without an edge changes nothing
+    Edge[ChoiceState, ChoiceEvent](src: Listed, on: startEditing, dst: Offered),
+    Edge[ChoiceState, ChoiceEvent](src: Offered, on: stopEditing, dst: Listed),
+    Edge[ChoiceState, ChoiceEvent](src: Offered, on: pickAction, dst: Asked),
+    Edge[ChoiceState, ChoiceEvent](src: Asked, on: cancelReason, dst: Offered),
+    Edge[ChoiceState, ChoiceEvent](src: Asked, on: stopEditing, dst: Listed),
+    Edge[ChoiceState, ChoiceEvent](src: Asked, on: giveReason, dst: Chosen),
+    Edge[ChoiceState, ChoiceEvent](src: Listed, on: findChosen, dst: Chosen),
+    Edge[ChoiceState, ChoiceEvent](src: Offered, on: findChosen, dst: Chosen),
+    Edge[ChoiceState, ChoiceEvent](src: Asked, on: findChosen, dst: Chosen),
+    Edge[ChoiceState, ChoiceEvent](src: Chosen, on: undoChoice, dst: Offered),
+    Edge[ChoiceState, ChoiceEvent](src: Chosen, on: findWritten, dst: Written),
+  ]
+  ChoiceEnds* = {Written}
+
+  TrayFlow* = [ # a patch never outlives the choices it was made from
+    Edge[TrayState, TrayEvent](src: NoChoices, on: changeChoices, dst: Collected),
+    Edge[TrayState, TrayEvent](src: Collected, on: makePatch, dst: Ready),
+    Edge[TrayState, TrayEvent](src: Collected, on: refusePatch, dst: Refused),
+    Edge[TrayState, TrayEvent](src: Ready, on: changeChoices, dst: Collected),
+    Edge[TrayState, TrayEvent](src: Refused, on: changeChoices, dst: Collected),
+    Edge[TrayState, TrayEvent](src: Collected, on: loseChoices, dst: NoChoices),
+    Edge[TrayState, TrayEvent](src: Ready, on: loseChoices, dst: NoChoices),
+    Edge[TrayState, TrayEvent](src: Refused, on: loseChoices, dst: NoChoices),
+  ]
+  TrayEnds*: set[TrayState] = {}
+
+func accepts*[S, E](flow: openArray[Edge[S, E]], state: S, event: E): bool =
+  flow.anyIt(it.src == state and it.on == event)
+
+func next*[S, E](flow: openArray[Edge[S, E]], state: S, event: E): S =
+  result = state
+  for e in flow:
+    if e.src == state and e.on == event: return e.dst
+
+func flowProblems*[S, E](flow: openArray[Edge[S, E]], ends: set[S]): seq[string] =
+  ## A flow starts from the first state of its enum.
+  var reached = {S.low}
+  for _ in S: # as many rounds as the longest path
+    for e in flow:
+      if e.src in reached: reached.incl e.dst
+  for s in S:
+    if s notin reached: result.add $s & " is never reached"
+    if (s in ends) == flow.anyIt(it.src == s):
+      result.add $s & (if s in ends: " is an end, but can be left" else: " is a dead end")
+    for event in E:
+      if flow.countIt(it.src == s and it.on == event) > 1:
+        result.add $s & " has two outcomes for: " & $event
+  for event in E:
+    if not flow.anyIt(it.on == event): result.add "nothing happens on: " & $event
+
+func modelProblems*(): seq[string] =
+  graphProblems(Steps, Sources) & flowProblems(ChoiceFlow, ChoiceEnds) & flowProblems(TrayFlow, TrayEnds)
+
 # ------------------------------------------------------------------- pages ---
 
 type
@@ -186,7 +271,7 @@ const
 # -------------------------------------------------------------- invariants ---
 
 static:
-  const problems = graphProblems(Steps, Sources)
+  const problems = modelProblems()
   doAssert problems.len == 0, problems.join("; ")
   for s in RepoState:
     if s notin {Pending, Published}:

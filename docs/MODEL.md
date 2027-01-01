@@ -98,6 +98,69 @@ flowchart TD
 | same patch-id in the destination? | Equivalent |
 | otherwise | Missing |
 
+## Choosing an override
+
+What each missing commit goes through on the page of its watch.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Listed
+  Listed --> Offered: edit overrides
+  Offered --> Listed: done editing
+  Offered --> Asked: ignore or ported
+  Asked --> Offered: cancel
+  Asked --> Listed: done editing
+  Asked --> Chosen: add, with a reason
+  Listed --> Chosen: chosen in another tab or visit
+  Offered --> Chosen: chosen in another tab or visit
+  Asked --> Chosen: chosen in another tab or visit
+  Chosen --> Offered: undo or remove
+  Chosen --> Written: a run has it in the YAML
+  Written --> [*]
+```
+
+| From | To | When |
+| --- | --- | --- |
+| Listed | Offered | edit overrides |
+| Offered | Listed | done editing |
+| Offered | Asked | ignore or ported |
+| Asked | Offered | cancel |
+| Asked | Listed | done editing |
+| Asked | Chosen | add, with a reason |
+| Listed | Chosen | chosen in another tab or visit |
+| Offered | Chosen | chosen in another tab or visit |
+| Asked | Chosen | chosen in another tab or visit |
+| Chosen | Offered | undo or remove |
+| Chosen | Written | a run has it in the YAML |
+
+## Saving the choices
+
+The pending choices of every watch. A change discards the patch made before it.
+
+```mermaid
+stateDiagram-v2
+  [*] --> NoChoices
+  NoChoices --> Collected: choices change
+  Collected --> Ready: save, invariants hold
+  Collected --> Refused: save, no valid patch
+  Ready --> Collected: choices change
+  Refused --> Collected: choices change
+  Collected --> NoChoices: no choice left
+  Ready --> NoChoices: no choice left
+  Refused --> NoChoices: no choice left
+```
+
+| From | To | When |
+| --- | --- | --- |
+| NoChoices | Collected | choices change |
+| Collected | Ready | save, invariants hold |
+| Collected | Refused | save, no valid patch |
+| Ready | Collected | choices change |
+| Refused | Collected | choices change |
+| Collected | NoChoices | no choice left |
+| Ready | NoChoices | no choice left |
+| Refused | NoChoices | no choice left |
+
 ## Prompts
 
 One template per direction, filled with the commits of the snapshot.

@@ -15,6 +15,18 @@ suite "the model":
     check allowed(Failed, Published)
     check not allowed(Failed, Compared)
 
+  test "a broken edit flow is reported":
+    check flowProblems(ChoiceFlow, ChoiceEnds) == newSeq[string]()
+    let noUndo = TrayFlow.filterIt(it.src != Refused)
+    check "Refused is a dead end" in flowProblems(noUndo, TrayEnds)
+    let twice = @TrayFlow & Edge[TrayState, TrayEvent](src: Ready, on: loseChoices, dst: Collected)
+    check "Ready has two outcomes for: no choice left" in flowProblems(twice, TrayEnds)
+
+  test "a choice needs a reason, and a patch never outlives its choices":
+    for s in ChoiceState:
+      if ChoiceFlow.next(s, giveReason) == Chosen and s != Chosen: check s == Asked
+    check TrayFlow.next(Ready, changeChoices) == Collected
+
   test "every rule is drawn in the decision diagram":
     for rule in Rules:
       check $rule.fact in decisionGraph()
