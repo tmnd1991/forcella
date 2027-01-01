@@ -1,6 +1,9 @@
 name: monitor
 
 on:
+  push: # an applied patch refreshes the dashboard
+    branches: [main]
+    paths: [forcella.yaml]
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:

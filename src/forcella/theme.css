@@ -59,6 +59,17 @@ th:last-child,td:last-child{padding-right:0}.log td:not(.subject){color:var(--mu
 .handled{margin-top:1.5rem}.handled table{margin-top:.5rem}.handled .subject{color:var(--muted)}.reason{display:block;font-size:.875rem}
 .chip{display:inline-block;margin-right:.6rem;padding:.05rem .55rem;border:1px solid var(--line);border-radius:99px;font-size:.8125rem;color:var(--teal);background:var(--surface)}
 
+button.quiet{padding:.45rem .8rem;font-size:.875rem;background:var(--surface);color:var(--teal);border:1px solid var(--line)}button.quiet:hover{border-color:currentColor}
+.act .quiet{padding:.95rem 1.5rem;font-size:1.0625rem;line-height:1}
+.choice:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.4rem 0 .2rem;font-size:.875rem}.choice .chip{margin:0}
+.choice form{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;width:100%}.choice label{flex:1 1 14rem;color:var(--muted)}
+.choice input{display:block;width:100%;margin-top:.2rem;padding:.4rem .6rem;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--muted);border-radius:8px}
+.tray{position:sticky;bottom:0;z-index:2;max-height:80vh;overflow-y:auto;margin-top:3rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:10px 10px 0 0}
+html:has(.tray:not([hidden])){scroll-padding-bottom:8rem}
+.tray-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.tray-bar details{flex:1;min-width:0;padding-top:.6rem}.tray-bar summary{font-weight:600}
+.tray ul{list-style:none;margin:.75rem 0 0;padding:0}.tray li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.tray .act{margin-bottom:0}.tray textarea{height:14rem}
+
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.5rem 3rem;align-items:start;margin-top:3.5rem}
 .aside{position:sticky;top:1.5rem}.aside table{margin:1rem 0;font-size:.875rem;overflow-wrap:normal}.aside :is(th,td){padding-right:.75rem}
 .figure{display:flex;justify-content:safe center;padding:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
@@ -82,5 +93,5 @@ header{padding-bottom:6rem}.ridge{height:6rem}
 .aside table{display:block;overflow-x:auto}
 .log thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .log tr{display:flex;flex-wrap:wrap;gap:0 .9rem;padding:.7rem 0;border-bottom:1px solid var(--line)}.log td{padding:0;border:0;font-size:.875rem}.log .subject{flex:0 0 100%;font-size:1rem}
-.count{padding:.75rem .9rem}.count b{height:3rem;font-size:3rem}.calm b{font-size:1.4rem}button{width:100%}}
+.count{padding:.75rem .9rem}.count b{height:3rem;font-size:3rem}.calm b{font-size:1.4rem}.act button{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

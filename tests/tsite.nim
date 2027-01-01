@@ -1,10 +1,10 @@
 import std/[strutils, unittest]
-import forcella/[domain, site]
+import forcella/[domain, site, editor]
 
 const Hostile = "<img src=https://evil.example/x onerror=alert(1)>"
 
 proc html(s: Snapshot, path: string): string =
-  for page in buildPages([s], "2026-12-31T14:31:29Z"):
+  for page in buildPages([s], "2026-12-31T14:31:29Z", Source(path: "forcella.yaml", yaml: "# </script>" & Hostile)):
     if page.path == path: return page.html
 
 proc compared(status = Missing): Snapshot =
@@ -23,6 +23,14 @@ suite "the dashboard":
     let target = "missing-from-fork"
     check "href=\"repo/tool.html#" & target & "\"" in html(compared(), "index.html")
     check "id=\"" & target & "\"" in html(compared(), "repo/tool.html")
+
+  test "only missing commits can be overridden":
+    check "data-sha=\"abc1234\"" in html(compared(), "repo/tool.html")
+    check "data-sha" notin html(compared(Excluded), "repo/tool.html")
+
+  test "the configuration cannot close the element that carries it":
+    for path in ["index.html", "repo/tool.html"]:
+      check "# </script>" notin html(compared(), path)
 
   test "a failed watch is not shown as in sync":
     let failed = Snapshot(state: Failed, error: "no such branch", watch: Watch(id: "tool"))

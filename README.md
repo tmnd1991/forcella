@@ -25,6 +25,12 @@ Edit [`forcella.yaml`](forcella.yaml). Unknown keys are errors.
 | `baseline.forkSideFrom`, `.upstreamSideFrom` | where to start; default is the common ancestor |
 | `overrides` | `{commit, action: ignore \| ported, reason}`, for what patch-id cannot see (squashes) |
 
+Overrides can also be added from the dashboard: on the page of a watch, **Edit overrides**
+gives each missing commit the actions *Ignore* and *Ported*. The choices stay in your browser,
+across watches, until **Save** turns them into a patch of `forcella.yaml`, to download or to
+paste as a `git apply` command at the root of your clone. Push it to `main` and the dashboard
+refreshes.
+
 ## Run it
 
 Needs Nim ≥ 2.2.4 and git ≥ 2.42.
@@ -50,7 +56,8 @@ nimble buildguide           # the executable guide, in site/guide/
 
 Public repositories only, unless you give the workflow a git credential helper (URLs with
 credentials are rejected). The dashboard is
-public: it shows which forks you follow and what you have not contributed.
+public: it shows which forks you follow and what you have not contributed, and its pages
+carry the text of `forcella.yaml`, comments included.
 
 ## Design
 
